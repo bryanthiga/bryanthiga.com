@@ -123,3 +123,11 @@ footer a:hover{color:var(--ink)}
   .rows li{grid-template-columns:1fr;gap:4px}
   .film .frame{border-radius:10px}
 }
+
+/* motion (work/motion.js) */
+html.lenis,html.lenis body{height:auto}
+html.lenis{scroll-behavior:auto}
+.lenis.lenis-stopped{overflow:clip}
+.gs main > header{visibility:hidden}
+.ln-mask{padding:0 .12em .12em 0;margin:0 -.12em -.12em 0}
+#prog{position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:0 50%}
