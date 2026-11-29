@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex, nofollow, noarchive">
 <title>Growth ops agent · Case study</title>
 <meta name="description" content="A small agent system that runs the daily work of paid growth: ad performance reviews, creative briefs, test plans and weekly roll-ups. It recommends; a person decides.">
-<meta name="theme-color" content="#05060A">
+<meta name="theme-color" content="#07070A">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="case.css">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("gs");setTimeout(()=>{if(!window.gsap)document.documentElement.classList.remove("gs")},4000)}</script>
 </head>
@@ -18,17 +18,18 @@
   <div class="wrap">
     <a class="mark" href="../" aria-label="Home">BH.</a>
     <ul>
-      <li><a href="../#projects">Projects</a></li>
-      <li><a href="../assets/resume.pdf" download>Résumé</a></li>
+      <li><a href="../#projects">projects</a></li>
+      <li><a href="../#cases">case studies</a></li>
+      <li><a href="../assets/resume.pdf" download>résumé</a></li>
     </ul>
-    <a class="btn dark" href="mailto:hello@bryanthiga.com">Email me</a>
+    <a class="btn dark" href="mailto:hello@bryanthiga.com">email me</a>
   </div>
   <div id="prog" aria-hidden="true"></div>
 </nav>
 
 <main>
   <header class="col">
-    <a class="back" href="../#projects">← All projects</a>
+    <a class="back" href="../#projects">← all projects</a>
     <p class="kicker">Case study · Internal tool</p>
     <h1>Growth ops agent</h1>
     <p class="lede">A small agent system that runs the daily work of paid growth: reviewing ad performance, writing creative briefs, planning tests and rolling up the week. It recommends. A person decides.</p>
@@ -40,7 +41,7 @@
   </header>
 
   <section class="part col">
-    <div class="label">The problem</div>
+    <div class="label" data-scramble>The problem</div>
     <h2>Growth work is a loop.</h2>
     <p>Most of a growth marketer's week repeats: read the numbers, decide what to scale and what to cut, brief new creative, plan the next test, and report. Each step is structured enough to hand to a model. None of them should touch an ad account on their own.</p>
     <p>I wanted the loop to run on a schedule, leave a written trail I could check, and stop short of anything that sends, spends or publishes.</p>
@@ -48,7 +49,7 @@
 
   <section class="part">
     <div class="col">
-      <div class="label">The loop</div>
+      <div class="label" data-scramble>The loop</div>
       <h2>What runs, and when.</h2>
       <p>Scheduled skills run on their own. The rest run when I ask. Every output is a markdown file, so it can be read, compared and edited like any other document.</p>
     </div>
@@ -65,7 +66,7 @@
   </section>
 
   <section class="part col">
-    <div class="label">Skills</div>
+    <div class="label" data-scramble>Skills</div>
     <h2>Each skill is a written procedure.</h2>
     <p>A skill is a short plain-text file: when it runs, what it reads, what it must produce and what it must never do. Adding a new one means writing a new file. No code changes.</p>
     <div class="skills">
@@ -79,7 +80,7 @@
   </section>
 
   <section class="part col">
-    <div class="label">Routing</div>
+    <div class="label" data-scramble>Routing</div>
     <h2>The cheapest tier that can do the job.</h2>
     <p>Every request is sorted before any model is called. Most status questions never reach a model.</p>
     <div class="tiers">
@@ -92,7 +93,7 @@
   </section>
 
   <section class="part col">
-    <div class="label">Guardrails</div>
+    <div class="label" data-scramble>Guardrails</div>
     <h2>Recommend only.</h2>
     <ul class="rules">
       <li><b>Never send, spend or publish.</b> Every model call carries this rule. Work is drafted and stops for approval.</li>
@@ -105,7 +106,7 @@
   </section>
 
   <section class="part col">
-    <div class="label">Why it's built this way</div>
+    <div class="label" data-scramble>Why it's built this way</div>
     <h2>Plain files, small code.</h2>
     <p><strong>Markdown as memory.</strong> Priorities, product notes, reports and receipts are all plain files. I can read them, any agent can work in them, and nothing is locked in a database.</p>
     <p><strong>Procedures as files.</strong> Writing a skill is closer to writing a good brief than writing code, and anyone who knows the work can review it.</p>
@@ -115,15 +116,15 @@
   <div class="col">
     <div class="next">
       <div><small>Next case study</small><a class="t" href="quorum.html">Quorum →</a></div>
-      <a class="btn line" href="../#projects">All projects</a>
+      <a class="btn line" href="../#projects">all projects</a>
     </div>
   </div>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>© <span id="yr"></span></span>
-    <nav><a href="../#projects">Projects</a><a href="../assets/resume.pdf" download>Résumé</a></nav>
+    <span>© <span id="yr"></span> BH.</span>
+    <nav><a href="../#projects">projects</a><a href="../assets/resume.pdf" download>résumé.pdf</a></nav>
   </div>
 </footer>
 <script>document.getElementById("yr").textContent = new Date().getFullYear();</script>
@@ -132,5 +133,6 @@
 <script src="../assets/vendor/ScrollTrigger.min.js"></script>
 <script src="../assets/vendor/SplitText.min.js"></script>
 <script src="motion.js"></script>
+<script src="../assets/textmode.js"></script>
 </body>
 </html>

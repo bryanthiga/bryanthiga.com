@@ -76,6 +76,8 @@ h1{font:400 clamp(52px,9vw,148px)/.9 var(--serif);letter-spacing:-.025em;max-wid
 .work.flip .lens{order:2}
 .lens{position:relative;aspect-ratio:16/10;background:#07070A;cursor:none;overflow:hidden;outline:1px solid var(--line)}
 .lens video,.lens img{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.reel{position:relative;aspect-ratio:16/9;background:#000;outline:1px solid var(--line)}
+.reel video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain;background:#000}
 .lens canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .lens .cap{position:absolute;left:12px;bottom:10px;font-size:11px;color:var(--ink2);background:rgba(7,7,10,.75);padding:3px 7px;pointer-events:none;transition:opacity .3s}
 .lens.open .cap{opacity:0}
@@ -229,7 +231,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
     <div class="rule"><b data-scramble>01</b><span data-scramble>work</span><i></i><span>2 live · 3 more below</span></div>
 
     <article class="work">
-      <div class="lens"><video src="assets/quorum.mp4" poster="assets/quorum.jpg" muted loop playsinline preload="metadata"></video><canvas aria-hidden="true"></canvas><span class="cap">quorum.mp4 as text · hover to look · click to open</span></div>
+      <div class="reel"><video src="assets/quorum.mp4" poster="assets/quorum.jpg" controls muted loop playsinline preload="metadata" aria-label="Quorum: how the agents and the human sign-off work"></video></div>
       <div class="txt">
         <p class="meta"><b>Quorum</b><span>agency</span><span class="live">live</span></p>
         <h3>An ads team made of agents, with a person signing off.</h3>
@@ -353,7 +355,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
     <p class="links"><a class="k solid js-hello" href="mailto:hello@bryanthiga.com">email me</a><a class="k" href="assets/resume.pdf" download>résumé.pdf</a></p>
   </section>
 </main>
-<footer><span>© <span id="yr"></span> BH.</span><span>the sky, the jellyfish, the project previews and the word hello are all printed as text</span></footer>
+<footer><span>© <span id="yr"></span> BH.</span><span>the sky, the jellyfish, the Sharkbait preview and the word hello are printed as text</span></footer>
 
 <script>
 {
@@ -361,6 +363,14 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
   document.getElementById("yr").textContent = new Date().getFullYear();
   document.querySelectorAll(".js-hello").forEach(a => a.href = "mailto:" + CONTACT_EMAIL);
 }
+// the Quorum video plays muted while on screen; once someone uses its controls, it's theirs
+(() => {
+  const v = document.querySelector(".reel video"); if (!v || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let mine = false; const own = () => { mine = true; };
+  ["volumechange", "seeking"].forEach(ev => v.addEventListener(ev, own));
+  v.addEventListener("pause", () => { if (!auto) own(); }); let auto = false;
+  new IntersectionObserver(([e]) => { if (mine) return; auto = true; if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); setTimeout(() => auto = false, 50); }, { threshold: .4 }).observe(v);
+})();
 // nav link for the section in view
 (() => {
   const links = [...document.querySelectorAll(".bar nav a")];
@@ -397,7 +407,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
 
   document.querySelectorAll("main h2:not(.sr)").forEach(h => lines(h, {}, h));
   document.querySelectorAll(".work").forEach(w => {
-    gsap.fromTo(w.querySelector(".lens"), { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.2, ease: "expo.inOut", scrollTrigger: { trigger: w, start: "top 80%", once: true } });
+    gsap.fromTo(w.querySelector(".lens, .reel"), { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.2, ease: "expo.inOut", scrollTrigger: { trigger: w, start: "top 80%", once: true } });
     gsap.from(w.querySelectorAll(".txt > *, .dash li"), { y: 16, autoAlpha: 0, duration: .8, ease: "power3.out", stagger: .06, scrollTrigger: { trigger: w, start: "top 72%", once: true } });
   });
   ScrollTrigger.batch(".ls .row, .rules li, .tree li, .case", { start: "top 90%", once: true,

@@ -46,7 +46,7 @@
     const tl = gsap.timeline({ scrollTrigger: once(ol, "top 85%") });
     tl.from(ol.children, { y: 18, autoAlpha: 0, duration: .6, ease: "power3.out", stagger: .1 });
     const gate = ol.querySelector(".gate");
-    if (gate) tl.fromTo(gate, { boxShadow: "0 0 0 0 rgba(91,240,210,.55)" }, { boxShadow: "0 0 0 10px rgba(91,240,210,0)", duration: 1, ease: "power2.out" }, "-=.2");
+    if (gate) tl.fromTo(gate, { boxShadow: "0 0 0 0 rgba(255,107,44,.5)" }, { boxShadow: "0 0 0 10px rgba(255,107,44,0)", duration: 1, ease: "power2.out" }, "-=.2");
   });
 
   // lists and cards

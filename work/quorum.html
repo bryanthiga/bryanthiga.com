@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex, nofollow, noarchive">
 <title>Quorum · Case study</title>
 <meta name="description" content="How Quorum works: eight AI agents run Meta ads for local service businesses, and a person signs off on everything that spends money.">
-<meta name="theme-color" content="#05060A">
+<meta name="theme-color" content="#07070A">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="case.css">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("gs");setTimeout(()=>{if(!window.gsap)document.documentElement.classList.remove("gs")},4000)}</script>
 </head>
@@ -18,17 +18,18 @@
   <div class="wrap">
     <a class="mark" href="../" aria-label="Home">BH.</a>
     <ul>
-      <li><a href="../#projects">Projects</a></li>
-      <li><a href="../assets/resume.pdf" download>Résumé</a></li>
+      <li><a href="../#projects">projects</a></li>
+      <li><a href="../#cases">case studies</a></li>
+      <li><a href="../assets/resume.pdf" download>résumé</a></li>
     </ul>
-    <a class="btn dark" href="mailto:hello@bryanthiga.com">Email me</a>
+    <a class="btn dark" href="mailto:hello@bryanthiga.com">email me</a>
   </div>
   <div id="prog" aria-hidden="true"></div>
 </nav>
 
 <main>
   <header class="col">
-    <a class="back" href="../#projects">← All projects</a>
+    <a class="back" href="../#projects">← all projects</a>
     <p class="kicker">Case study · Agency</p>
     <h1>Quorum</h1>
     <p class="lede">An ads team made of AI agents for local service businesses. The agents do the repeatable work of running Meta ads; a person signs off on everything that spends money.</p>
@@ -45,14 +46,14 @@
   </figure>
 
   <section class="part col">
-    <div class="label">The problem</div>
+    <div class="label" data-scramble>The problem</div>
     <h2>Small budgets, the same amount of work.</h2>
     <p>A landscaper or a cleaning company spending a few thousand dollars a month on Meta needs the same work as a bigger account: research, hooks, creative in every placement size, audiences, daily budget decisions and a report. An agency retainer usually costs more than the ad spend, and doing it yourself takes hours you don't have.</p>
     <p>Most of that work is repeatable. The judgment calls are few, but they're the ones that matter: what you're allowed to claim, which ad gets more money, and when to stop. Quorum hands the repeatable parts to agents and keeps the judgment calls with a person.</p>
   </section>
 
   <section class="part col">
-    <div class="label">Where it started</div>
+    <div class="label" data-scramble>Where it started</div>
     <h2>My own media-buying engine.</h2>
     <p>Before Quorum there was the automation engine I built for my own media buying. It launches creative, checks every campaign every two hours, and applies CPA guardrails that pause ad sets running over target, scale the ones holding under it, and reactivate paused ones.</p>
     <div class="nums">
@@ -66,7 +67,7 @@
 
   <section class="part">
     <div class="col">
-      <div class="label">How it works</div>
+      <div class="label" data-scramble>How it works</div>
       <h2>Eight agents, one sign-off.</h2>
       <p>Each agent has a single job and produces something a person can check. Nothing touches the ad account until the review step is passed.</p>
     </div>
@@ -84,7 +85,7 @@
   </section>
 
   <section class="part col">
-    <div class="label">The agents</div>
+    <div class="label" data-scramble>The agents</div>
     <h2>Who does what.</h2>
     <ol class="rows">
       <li><b>01 · Research</b><span>Reads the client's site and reviews, pulls the claims that can be proven, studies competitor ads.</span></li>
@@ -99,7 +100,7 @@
   </section>
 
   <section class="part col">
-    <div class="label">Design decisions</div>
+    <div class="label" data-scramble>Design decisions</div>
     <h2>Agents draft. People decide.</h2>
     <ul class="rules">
       <li><b>One job per agent.</b> A narrow job gives an output you can check. One large prompt doing everything is hard to review and hard to fix.</li>
@@ -113,15 +114,15 @@
   <div class="col">
     <div class="next">
       <div><small>Next case study</small><a class="t" href="growth-ops.html">Growth ops agent →</a></div>
-      <a class="btn line" href="../quorum.html">Visit the Quorum site</a>
+      <a class="btn line" href="../quorum.html">visit Quorum</a>
     </div>
   </div>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>© <span id="yr"></span></span>
-    <nav><a href="../#projects">Projects</a><a href="../assets/resume.pdf" download>Résumé</a></nav>
+    <span>© <span id="yr"></span> BH.</span>
+    <nav><a href="../#projects">projects</a><a href="../assets/resume.pdf" download>résumé.pdf</a></nav>
   </div>
 </footer>
 <script>document.getElementById("yr").textContent = new Date().getFullYear();</script>
@@ -130,5 +131,6 @@
 <script src="../assets/vendor/ScrollTrigger.min.js"></script>
 <script src="../assets/vendor/SplitText.min.js"></script>
 <script src="motion.js"></script>
+<script src="../assets/textmode.js"></script>
 </body>
 </html>
