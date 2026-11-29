@@ -132,7 +132,14 @@
   const put = (k, w, c) => { aI[k] += w; aR[k] += w * c[0]; aG[k] += w * c[1]; aB[k] += w * c[2]; };
 
   let mx = 0, my = 0, lastT = 0, glyphs = 0;
-  addEventListener("pointermove", e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, { passive: true });
+  // the cursor parts the glyphs around it and heavier characters gather at its rim; a click sends a ripple out
+  let hx = -1e4, hy = -1e4, hin = 0, ps = 0; const rings = [];
+  addEventListener("pointermove", e => {
+    mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5;
+    const r = host.getBoundingClientRect(); hx = e.clientX - r.left; hy = e.clientY - r.top; hin = hy > 0 && hy < r.height ? 1 : 0;
+  }, { passive: true });
+  document.addEventListener("pointerleave", () => { hin = 0; });
+  host.addEventListener("pointerdown", e => { const r = host.getBoundingClientRect(); rings.push({ x: e.clientX - r.left, y: e.clientY - r.top, t: performance.now() }); if (rings.length > 4) rings.shift(); });
 
   function frame(T) {
     const t = T % LOOP, dt = Math.min(.1, Math.max(0, T - lastT)); lastT = T;
@@ -369,11 +376,28 @@
     }
     glyphs = n;
     const sorted = keys.subarray(0, n).sort();
+    ps += ((hin ? 1 : 0) - ps) * .08;
+    const PR = wide ? 150 : 110, PR2 = PR * PR, now = performance.now();
+    for (let q = rings.length - 1; q >= 0; q--) if (now - rings[q].t > 1600) rings.splice(q, 1);
     let cur = -1;
     for (let j = 0; j < n; j++) {
       const key = sorted[j] >>> 19, i = sorted[j] & 0x7FFFF;
       if (key !== cur) { cur = key; cx.fillStyle = `rgb(${((key >> 8) & 15) * 17},${((key >> 4) & 15) * 17},${(key & 15) * 17})`; }
-      cx.fillText(RAMP[cix[i]], (i % cols) * cw, ((i / cols) | 0) * chH);
+      let x = (i % cols) * cw, y = ((i / cols) | 0) * chH, ci = cix[i];
+      if (ps > .01) {
+        const dx = x - hx, dy = y - hy, d2 = dx * dx + dy * dy;
+        if (d2 < PR2) { const d = Math.sqrt(d2) || 1, f = 1 - d / PR, k = f * f * ps * 46 / d; x += dx * k; y += dy * k; ci = Math.min(NR - 1, ci + Math.round(f * 6 * ps)); }
+      }
+      for (const g of rings) {
+        const a = (now - g.t) / 1000, rr = a * 520, dx = x - g.x, dy = y - g.y, d = Math.hypot(dx, dy) || 1, off = d - rr;
+        if (off > -60 && off < 60) { const amp = Math.cos(off / 60 * 1.5708) * (1 - a / 1.6) * 16; x += dx / d * amp; y += dy / d * amp; ci = Math.min(NR - 1, ci + 3); }
+      }
+      cx.fillText(RAMP[ci], x, y);
+    }
+    for (const g of rings) {                       // the ripple's own ring, so it shows over empty sky too
+      const a = (now - g.t) / 1000, rr = a * 520, fade = 1 - a / 1.6, n = Math.max(12, Math.round(rr * 6.2832 / (cw * 2.2)));
+      cx.fillStyle = `rgba(255,150,90,${(.75 * fade).toFixed(3)})`;
+      for (let q = 0; q < n; q++) { const th = q / n * 6.2832; cx.fillText(RAMP[(NR - 4 + (q % 3)) | 0], g.x + Math.cos(th) * rr, g.y + Math.sin(th) * rr * .9); }
     }
     gx.clearRect(0, 0, GL.width, GL.height); gx.drawImage(C, 0, 0, GL.width, GL.height);
     GL.style.opacity = (.85 * (1 - .2 * aAur)).toFixed(2);

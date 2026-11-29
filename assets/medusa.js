@@ -53,14 +53,14 @@ function resize() {
   A.width = W * dpr; A.height = H * dpr; ax.setTransform(dpr, 0, 0, dpr, 0, 0);
   G.width = W / 2; G.height = H / 2;
   S = Math.min(H * .17, W * .2);
-  cx = W * .5; cy = H * .2;
+  restX = W * (wide ? .7 : .5); restY = H * (wide ? .24 : .2); if (cx === undefined) { cx = restX; cy = restY; }
   snow = Array.from({ length: Math.round(N / 220) }, () => ({ x: Math.random() * W, y: Math.random() * H, s: .1 + Math.random() * .35, p: Math.random() * 6.28 }));
 }
 
 // body -> screen: spin about the body axis, lean the swim axis, tip toward the camera
-let cyaw, syaw, ctl, stl, cpi, spi, bob = 0;
+let cyaw, syaw, ctl, stl, cpi, spi, bob = 0, lean = 0, restX, restY, inside = false;
 function pose(t) {
-  const yaw = t * .12 + (mouse.x > -1e3 ? (mouse.x / W - .5) * .5 : 0), tilt = -.34 + Math.sin(t * .23) * .06, pitch = .32;
+  const yaw = t * .12 + (mouse.x > -1e3 ? (mouse.x / W - .5) * .5 : 0), tilt = -.34 + Math.sin(t * .23) * .06 + lean, pitch = .32;
   cyaw = Math.cos(yaw); syaw = Math.sin(yaw); ctl = Math.cos(tilt); stl = Math.sin(tilt); cpi = Math.cos(pitch); spi = Math.sin(pitch);
 }
 function splat(x, y, z, w, c) {
@@ -137,7 +137,18 @@ function build(t) {
 
 // ---------- draw ----------
 const NR = RAMP.length;
+// it swims after the cursor while the cursor is over its water, and drifts home when it leaves
+let lastF = 0;
+function swim(t) {
+  const dt = Math.min(.05, Math.max(0, t - lastF)); lastF = t;
+  const tx = inside ? Math.min(W - S * 1.4, Math.max(wide ? W * .56 : S * 1.4, mouse.x)) : restX;   // stays clear of the text on wide screens
+  const ty = inside ? Math.min(H - S * 4.6, Math.max(S * 1.2, mouse.y - S * .9)) : restY;
+  const k = 1 - Math.exp(-dt * (inside ? 1.1 : .6));
+  const vx = (tx - cx) * k; cx += vx; cy += (ty - cy) * k;
+  lean += (Math.max(-.45, Math.min(.45, -vx / S * 6)) - lean) * .06;
+}
 function frame(t) {
+  swim(t);
   const st = build(t);
   ax.globalCompositeOperation = "source-over";
   ax.fillStyle = "#04050D"; ax.fillRect(0, 0, W, H);
@@ -195,8 +206,8 @@ function loop(now) {
   if (!still) requestAnimationFrame(loop);
 }
 addEventListener("resize", resize);
-addEventListener("pointermove", e => { const r = A.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; }, { passive: true });
-addEventListener("pointerleave", () => { mouse.x = mouse.y = -1e4; });
+addEventListener("pointermove", e => { const r = A.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; inside = mouse.x >= 0 && mouse.y >= 0 && mouse.x <= r.width && mouse.y <= r.height; }, { passive: true });
+document.addEventListener("pointerleave", () => { mouse.x = mouse.y = -1e4; inside = false; });
 document.addEventListener("visibilitychange", () => { visible = !document.hidden; });
 
 

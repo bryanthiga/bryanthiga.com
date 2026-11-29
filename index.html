@@ -6,348 +6,405 @@
 <meta name="robots" content="noindex, nofollow, noarchive">
 <title>BH. · Paid media and the systems behind it</title>
 <meta name="description" content="Paid media, creative, and the systems behind them. Agents draft the work; a person reviews anything that spends money.">
-<meta name="theme-color" content="#05060A">
+<meta name="theme-color" content="#07070A">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("gs");setTimeout(()=>{if(!window.gsap)document.documentElement.classList.remove("gs")},4000)}</script>
 <style>
 :root{
-  --bg:#05060A;--bg2:#090B12;--card:#0B0D15;--ink:#ECEEF5;--ink2:#A4AABD;--muted:#666D84;--line:#181B27;--line2:#252A3B;
-  --accent:#5BF0D2;--accent2:#8BF6E1;--pink:#FF7AB8;--amber:#F5C451;
-  --sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;--serif:"Instrument Serif",Georgia,serif}
+  color-scheme:dark;
+  --bg:#07070A;--ink:#E9E6DD;--ink2:#A7A39A;--muted:#67645D;--line:rgba(233,230,221,.11);--line2:rgba(233,230,221,.22);--hot:#FF6B2C;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;--serif:"Instrument Serif",Georgia,serif;
+  --g:clamp(16px,3vw,40px);
+}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{background:var(--bg);color:var(--ink);font:400 15px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html{scroll-padding-top:64px}
+html.lenis,html.lenis body{height:auto}
+html.lenis{scroll-behavior:auto}
+body{background:var(--bg);color:var(--ink);font:400 14px/1.7 var(--mono);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-::selection{background:var(--accent);color:#03110D}
-.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
-.m{font:500 11.5px/1.45 var(--mono);color:var(--muted)}
-.m b{font-weight:500;color:var(--ink2)}
-em.s{font:400 italic 1.08em/1 var(--serif);letter-spacing:0;color:var(--accent)}
+::selection{background:var(--ink);color:var(--bg)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.px{padding:0 var(--g)}
+em{font-style:italic}
 
-/* ---------- bar ---------- */
-.bar{position:fixed;inset:0 0 auto;z-index:20;border-bottom:1px solid transparent;transition:background .25s,border-color .25s}
-.bar.solid{background:rgba(5,6,10,.8);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);border-color:var(--line)}
-.bar .wrap{display:flex;align-items:center;height:60px;gap:28px}
-.mark{font:400 26px/1 var(--serif)}
-.bar nav{display:flex;gap:4px;margin-left:auto;font:500 12px/1 var(--mono)}
-.bar nav a{color:var(--ink2);padding:8px 10px;border-radius:6px;transition:color .15s,background .15s}
-.bar nav a:hover{color:var(--ink)}
-.bar nav a.on{color:var(--ink);background:rgba(255,255,255,.06)}
-.bar nav a.cta{color:#03110D;background:var(--accent);margin-left:8px}
-.bar nav a.cta:hover{background:var(--accent2)}
+/* the bar: one line of terminal */
+.bar{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;gap:22px;height:52px;padding:0 var(--g);font-size:12px;mix-blend-mode:difference;color:#fff}
+.bar .mark{font:400 24px/1 var(--serif);margin-right:6px}
+.bar nav{display:flex;gap:18px}
+.bar nav a{color:rgba(255,255,255,.7)}
+.bar nav a:hover,.bar nav a.on{color:#fff}
+.bar nav a:before{content:"["}.bar nav a:after{content:"]"}
+.bar nav a:before,.bar nav a:after{opacity:0;transition:opacity .15s}
+.bar nav a:hover:before,.bar nav a:hover:after,.bar nav a.on:before,.bar nav a.on:after{opacity:1}
+.xy{margin-left:auto;color:rgba(255,255,255,.45);white-space:pre;font-variant-numeric:tabular-nums}
+.bar .mail{background:#fff;color:#000;padding:5px 9px}
+#prog{position:fixed;left:0;right:0;top:0;height:2px;background:var(--hot);transform:scaleX(0);transform-origin:0 50%;z-index:31}
 
-/* ---------- hero ---------- */
-.hero{position:relative;height:max(640px,min(100svh,920px));overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+/* section rule: ── 01 work ───────────── note */
+.rule{display:flex;align-items:center;gap:14px;font-size:12px;color:var(--muted);margin-bottom:56px}
+.rule b{color:var(--ink);font-weight:500}
+.rule i{flex:1;height:1px;background:var(--line2)}
+.rule:before{content:"──";color:var(--line2);letter-spacing:-.1em}
+h2{font:400 clamp(44px,7vw,112px)/.95 var(--serif);letter-spacing:-.02em;max-width:14ch;margin-bottom:28px}
+h2 em,h1 em{color:var(--hot)}
+section{position:relative}
+.sec{padding-top:clamp(110px,14vw,200px)}
+
+/* hero */
+.hero{height:100svh;min-height:620px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;cursor:crosshair}
 .sky{position:absolute;inset:0}
 .sky canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #skyglow{filter:blur(10px) saturate(1.4);opacity:.85;mix-blend-mode:screen;pointer-events:none}
-.fade{position:absolute;inset:0;background:linear-gradient(0deg,var(--bg) 0%,rgba(5,6,10,.7) 26%,rgba(5,6,10,0) 58%),linear-gradient(90deg,rgba(5,6,10,.82),rgba(5,6,10,0) 56%),linear-gradient(180deg,rgba(5,6,10,.6),rgba(5,6,10,0) 14%)}
-.hero-in{position:relative;z-index:2;padding-bottom:84px;width:100%}
-.hero h1{font:500 clamp(36px,4.8vw,66px)/1.04 var(--sans);letter-spacing:-.04em;max-width:760px}
-.hero p{margin-top:20px;max-width:500px;color:var(--ink2);font-size:16.5px}
-.hud-row{position:absolute;left:0;right:0;bottom:24px;z-index:2}
-#hud{white-space:pre;font:500 11px/1 var(--mono);color:var(--muted);text-align:right}
-#hud b{font-weight:500;color:var(--ink2)}
+.veil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,var(--bg) 0%,rgba(7,7,10,.55) 24%,rgba(7,7,10,0) 52%),linear-gradient(90deg,rgba(7,7,10,.75),rgba(7,7,10,0) 55%)}
+.hero-in{position:relative;z-index:2;padding-bottom:96px;pointer-events:none}
+.gs .hero-in{visibility:hidden}
+.tag{font-size:12px;color:var(--ink2);margin-bottom:22px}
+.tag:before{content:"> ";color:var(--hot)}
+h1{font:400 clamp(52px,9vw,148px)/.9 var(--serif);letter-spacing:-.025em;max-width:11.5ch}
+.sub{margin-top:28px;max-width:52ch;color:var(--ink2);font-size:14.5px}
+.hud-row{position:absolute;left:0;right:0;bottom:22px;z-index:2;display:flex;justify-content:space-between;gap:16px;font-size:11px;color:var(--muted);pointer-events:none}
+#hud{white-space:pre}
+#hud b{font-weight:400;color:var(--ink2)}
+.hint{color:var(--ink2)}
+.hint:before{content:"◦ ";color:var(--hot)}
 
-/* ---------- sections ---------- */
-.sec{padding:120px 0 0}
-.head{display:grid;grid-template-columns:120px 1fr;gap:24px;margin-bottom:44px;align-items:end}
-.head .m{padding-bottom:6px}
-.head h2{font:500 clamp(30px,3.4vw,44px)/1.08 var(--sans);letter-spacing:-.035em;max-width:720px}
-.head p{grid-column:2;color:var(--ink2);max-width:560px;margin-top:-28px}
+/* work */
+.work{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:center;margin-bottom:clamp(80px,10vw,150px)}
+.work.flip{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.work.flip .lens{order:2}
+.lens{position:relative;aspect-ratio:16/10;background:#07070A;cursor:none;overflow:hidden;outline:1px solid var(--line)}
+.lens video,.lens img{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.lens canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.lens .cap{position:absolute;left:12px;bottom:10px;font-size:11px;color:var(--ink2);background:rgba(7,7,10,.75);padding:3px 7px;pointer-events:none;transition:opacity .3s}
+.lens.open .cap{opacity:0}
+.meta{font-size:12px;color:var(--muted);display:flex;gap:12px;align-items:center;margin-bottom:22px}
+.meta b{color:var(--ink);font-weight:500}
+.live{color:var(--hot)}
+.live:before{content:"● ";animation:blink 1.6s steps(2) infinite}
+@keyframes blink{50%{opacity:.2}}
+.work h3{font:400 clamp(30px,3.4vw,50px)/1.02 var(--serif);letter-spacing:-.015em;margin-bottom:20px}
+.work p{color:var(--ink2);max-width:52ch}
+.dash{list-style:none;margin:24px 0 30px}
+.dash li{padding:7px 0;color:var(--ink2);border-top:1px dashed var(--line2)}
+.dash li:last-child{border-bottom:1px dashed var(--line2)}
+.dash li:before{content:"+ ";color:var(--hot)}
+.links{display:flex;gap:10px;flex-wrap:wrap}
+.k{display:inline-flex;gap:0;padding:9px 12px;border:1px solid var(--line2);font-size:12px;transition:background .15s,color .15s,border-color .15s}
+.k:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.k.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.k.solid:hover{background:var(--hot);border-color:var(--hot);color:#000}
 
-/* project panels */
-.proj{display:grid;grid-template-columns:7fr 5fr;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);margin-bottom:16px}
-.proj .vis{position:relative;background:#000;min-height:420px;border-right:1px solid var(--line)}
-.proj .vis video,.proj .vis img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.proj .vis video{object-fit:contain;background:#05060C}
-.proj .vis .tagline{position:absolute;left:14px;bottom:12px;z-index:3}
-.proj .txt{padding:30px 30px 28px;display:flex;flex-direction:column}
-.proj .kick{display:flex;align-items:center;gap:10px}
-.dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
-.dot.amber{background:var(--amber);box-shadow:0 0 10px var(--amber)}
-.proj h3{font:500 30px/1.1 var(--sans);letter-spacing:-.035em;margin:16px 0 12px}
-.proj p{color:var(--ink2)}
-.proj ul{list-style:none;margin:22px 0 0;border-top:1px solid var(--line)}
-.proj li{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--ink2)}
-.proj li:before{content:"→";font:500 12px/1.9 var(--mono);color:var(--muted)}
-.proj .links{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:26px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:999px;font:500 12.5px/1 var(--mono);transition:background .15s,border-color .15s,color .15s}
-.btn.fill{background:var(--accent);color:#03110D}
-.btn.fill:hover{background:var(--accent2)}
-.btn.line{border:1px solid var(--line2);color:var(--ink)}
-.btn.line:hover{border-color:var(--ink2)}
-/* jellyfish */
-.jelly{position:absolute;inset:0}
-.jelly canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* ls listing */
+.ls{border-top:1px solid var(--line2)}
+.ls .cmd{font-size:12px;color:var(--muted);padding:14px 0}
+.ls .cmd:before{content:"$ ";color:var(--hot)}
+.ls .row{display:grid;grid-template-columns:22ch 22ch 1fr 3ch;gap:20px;padding:14px 10px;border-top:1px solid var(--line);color:var(--ink2);transition:background .12s,color .12s}
+.ls .row b{color:var(--ink);font-weight:500}
+.ls .row span:last-child{text-align:right}
+.ls a.row:hover{background:var(--ink);color:var(--bg)}
+.ls a.row:hover b{color:var(--bg)}
+
+/* about: the jellyfish gets the whole stage */
+.about{min-height:100svh;display:grid;align-items:center;margin-top:clamp(80px,10vw,160px)}
+.stage{position:absolute;inset:0}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #glow{filter:blur(9px) saturate(1.6);opacity:.9;mix-blend-mode:screen;pointer-events:none}
-.readout{display:flex;gap:16px;margin-top:18px}
-.readout div{flex:1;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
-.readout b{display:block;font:500 22px/1 var(--mono);color:var(--ink);letter-spacing:-.02em}
-.readout span{display:block;margin-top:6px}
-/* about */
-.about{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:start}
-.jel{position:sticky;top:90px}
-.jel .jelly{position:relative;inset:auto;aspect-ratio:4/5;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#000}
-.jel figcaption{margin-top:12px}
-.bio p{color:var(--ink2);margin-bottom:16px;max-width:600px}
-.bio .lead{color:var(--ink);font-size:19px;line-height:1.55;letter-spacing:-.01em}
-.bio .facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;column-gap:40px;margin-top:30px;border-top:1px solid var(--line)}
-.bio .facts div{padding:14px 0;border-bottom:1px solid var(--line)}
-.bio .facts dd{margin-top:4px;font-size:14.5px}
-
-/* also */
-.also{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
-.also>*{border:1px solid var(--line);border-radius:14px;padding:22px;background:var(--bg2);transition:border-color .2s}
-.also a:hover{border-color:var(--line2)}
-.also h4{font:500 17px/1.2 var(--sans);letter-spacing:-.02em;margin:12px 0 6px}
-.also p{color:var(--ink2);font-size:14px}
+.about:before,.about:after{content:"";position:absolute;left:0;right:0;height:22%;z-index:1;pointer-events:none}
+.about:before{top:0;background:linear-gradient(180deg,var(--bg),rgba(7,7,10,0))}
+.about:after{bottom:0;background:linear-gradient(0deg,var(--bg),rgba(7,7,10,0))}
+.bio{position:relative;z-index:2;max-width:calc(min(560px,46vw) + 2 * var(--g));padding-top:120px;padding-bottom:120px}
+.bio .lead{color:var(--ink);font:400 clamp(22px,2.1vw,30px)/1.3 var(--serif);margin-bottom:22px}
+.bio p{color:var(--ink2);margin-bottom:16px}
+.facts{margin-top:28px}
+.facts div{display:flex;gap:8px;padding:5px 0;font-size:13px}
+.facts dt{color:var(--muted)}
+.facts i{flex:1;border-bottom:1px dotted var(--line2);transform:translateY(-5px)}
+.facts dd{color:var(--ink)}
+.jcap{margin-top:26px;font-size:11px;color:var(--muted)}
+.jcap b{color:var(--ink2);font-weight:400}
 
 /* principles */
-.rules{list-style:none;border-top:1px solid var(--line)}
-.rules li{display:grid;grid-template-columns:120px 1fr 1.25fr;gap:24px;padding:26px 0;border-bottom:1px solid var(--line);align-items:baseline}
-.rules h3{font:500 21px/1.25 var(--sans);letter-spacing:-.025em}
+.rules{list-style:none;border-top:1px solid var(--line2)}
+.rules li{display:grid;grid-template-columns:8ch minmax(0,1fr) minmax(0,1.1fr);gap:24px;padding:30px 10px;border-bottom:1px solid var(--line);align-items:baseline;transition:background .15s,color .15s}
+.rules .n{font-size:12px;color:var(--hot)}
+.rules h3{font:400 clamp(26px,2.8vw,40px)/1.05 var(--serif)}
 .rules p{color:var(--ink2)}
 .rules a{color:var(--ink);border-bottom:1px solid var(--line2)}
-.rules a:hover{border-color:var(--accent)}
+.rules li:hover{background:var(--ink);color:var(--bg)}
+.rules li:hover p,.rules li:hover a{color:#3a3833}
+.rules li:hover .n{color:var(--bg)}
 
-/* case studies */
-.cases{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.case{border:1px solid var(--line);border-radius:14px;padding:26px;background:var(--card);display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
-.case:hover{border-color:var(--line2);transform:translateY(-2px)}
-.case h3{font:500 24px/1.15 var(--sans);letter-spacing:-.03em;margin:14px 0 8px}
-.case p{color:var(--ink2);max-width:460px}
-.chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:26px 0 22px;font:500 11px/1 var(--mono)}
-.chips span{padding:7px 9px;border:1px solid var(--line2);border-radius:6px;color:var(--ink2)}
-.chips span.g{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.chips em{font-style:normal;color:var(--muted)}
-.case .go{margin-top:auto;font:500 12px/1 var(--mono);color:var(--accent)}
+/* case studies: pipelines you can step through */
+.case{border-top:1px solid var(--line2);padding:34px 0 44px;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,64px)}
+.case .m{font-size:12px;color:var(--muted)}
+.case h3{font:400 clamp(30px,3vw,44px)/1.02 var(--serif);margin:12px 0 12px}
+.case p{color:var(--ink2);margin-bottom:22px}
+.pipe ol{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:8px 0;font-size:13px}
+.pipe .st{padding:8px 11px;border:1px solid var(--line2);color:var(--muted);transition:background .2s,color .2s,border-color .2s}
+.pipe .ar{color:var(--muted);padding:0 8px}
+.pipe .st.done{color:var(--ink);border-color:var(--ink2)}
+.pipe .st.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pipe .gate{border-style:dashed}
+.pipe.wait .gate{background:var(--hot);color:#000;border:1px solid var(--hot);animation:pulse 1.2s ease-in-out infinite}
+.pipe .gate.ok{border-style:solid}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(255,107,44,0)}0%{box-shadow:0 0 0 0 rgba(255,107,44,.5)}}
+.ctl{display:flex;align-items:center;gap:16px;margin-top:22px;min-height:40px;flex-wrap:wrap}
+.approve{font:500 12px/1 var(--mono);padding:11px 14px;border:1px solid var(--line2);background:none;color:var(--muted);cursor:not-allowed}
+.approve:not(:disabled){border-color:var(--hot);color:var(--hot);cursor:pointer}
+.approve:not(:disabled):hover{background:var(--hot);color:#000}
+.log{font-size:12px;color:var(--ink2)}
+.log:before{content:"› ";color:var(--muted)}
 
-/* stack */
-.agentic{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:44px}
-.agentic>div{border:1px solid var(--line);border-radius:12px;padding:18px 18px 8px;background:var(--bg2)}
-.agentic .chips{margin:14px 0 10px}
-.stack{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
-.stack div{padding:22px 24px 6px 0}
-.stack div+div{padding-left:24px;border-left:1px solid var(--line)}
-.stack ul{list-style:none;margin-top:12px}
-.stack li{padding:7px 0;font-size:14.5px;color:var(--ink2)}
+/* stack as a tree */
+.tree{list-style:none;font-size:13px}
+.tree li{display:grid;grid-template-columns:4ch 20ch 1fr;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.tree .br{color:var(--muted)}
+.tree b{font-weight:500;color:var(--ink)}
+.tree span:last-child{color:var(--ink2)}
+.tree .g{color:var(--hot)}
+.tree.top{margin-bottom:40px}
+.tree .root{display:block;border:0;color:var(--muted);padding-bottom:4px}
 
 /* contact */
-.end{margin-top:140px;border-top:1px solid var(--line);padding:84px 0 96px}
-.end h2{font:500 clamp(40px,5.4vw,76px)/1 var(--sans);letter-spacing:-.045em}
-.end .row{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap}
-.end .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
-footer{border-top:1px solid var(--line);padding:20px 0}
-footer .wrap{display:flex;justify-content:space-between;gap:16px}
+.end{padding-top:clamp(110px,14vw,200px);padding-bottom:60px}
+.hello{position:relative;height:clamp(150px,22vw,320px);cursor:none}
+.hello canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.end .links{margin-top:30px}
+footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:22px var(--g);border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
 
-/* motion (assets/motion.js) */
-html.lenis,html.lenis body{height:auto}
-html.lenis{scroll-behavior:auto}
-.lenis.lenis-stopped{overflow:clip}
-.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
-.gs .hero-in{visibility:hidden}
 .ln-mask{padding:0 .12em .1em 0;margin:0 -.12em -.1em 0}
-#prog{position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;opacity:.7}
 
-/* reveal */
-.rv{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
-.rv.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
-
-@media(max-width:960px){
-  .wrap{padding:0 20px}
-  .bar nav a.opt{display:none}
-  #hud{text-align:left;font-size:10px}
-  #hud .x{display:none}
-  .hero-in{padding-bottom:70px}
-  .head{grid-template-columns:1fr;gap:10px}
-  .head p{grid-column:1;margin-top:0}
-  .proj{grid-template-columns:1fr}
-  .proj .vis{min-height:0;aspect-ratio:4/3;border-right:0;border-bottom:1px solid var(--line)}
-  .proj .txt{padding:22px 20px 22px}
-  .also,.cases,.about{grid-template-columns:1fr}
-  .about{gap:28px}
-  .jel{position:static}
-  .jel .jelly{aspect-ratio:1}
-  .bio .facts{grid-template-columns:1fr}
-  .rules li{grid-template-columns:1fr;gap:6px;padding:22px 0}
-  .stack,.agentic{grid-template-columns:1fr}
-  .stack div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}
-  .sec{padding-top:88px}
-  .end{margin-top:100px;padding:64px 0 80px}
+@media(max-width:900px){
+  .bar nav,.xy{display:none}
+  .bar .mail{margin-left:auto}
+  .hero-in{padding-bottom:84px}
+  .hint{display:none}
+  .work,.work.flip{grid-template-columns:1fr}
+  .work.flip .lens{order:0}
+  .ls .row{grid-template-columns:1fr 3ch}
+  .ls .row span:nth-child(2),.ls .row span:nth-child(3){display:none}
+  .about{display:block;min-height:0}
+  .stage{position:relative;height:110vw;max-height:640px}
+  .about:before{display:none}
+  .about:after{top:calc(min(110vw,640px) - 30%);bottom:auto;height:30%}
+  .bio{max-width:none;padding-top:10px;padding-bottom:0}
+  .rules li{grid-template-columns:1fr;gap:6px;padding:24px 0}
+  .case{grid-template-columns:1fr}
+  .tree li{grid-template-columns:3ch 1fr}
+  .tree li span:last-child{grid-column:2}
 }
+@media(prefers-reduced-motion:reduce){.live:before,.pipe.wait .gate{animation:none}}
 </style>
 </head>
 <body>
-<header class="bar" id="bar">
-  <div class="wrap">
-    <a class="mark" href="#top" aria-label="Home">BH.</a>
-    <nav aria-label="Main">
-      <a class="opt" href="#projects">Projects</a>
-      <a class="opt" href="#about">About</a>
-      <a class="opt" href="#principles">Principles</a>
-      <a class="opt" href="#cases">Case studies</a>
-      <a class="opt" href="assets/resume.pdf" download>Résumé</a>
-      <a class="cta js-hello" href="mailto:hello@bryanthiga.com">Email me</a>
-    </nav>
-  </div>
-  <div id="prog" aria-hidden="true"></div>
+<div id="prog" aria-hidden="true"></div>
+<header class="bar">
+  <a class="mark" href="#top" aria-label="Home">BH.</a>
+  <nav aria-label="Main">
+    <a href="#projects" data-hover-scramble><span class="t">work</span></a>
+    <a href="#about" data-hover-scramble><span class="t">about</span></a>
+    <a href="#rules" data-hover-scramble><span class="t">rules</span></a>
+    <a href="#cases" data-hover-scramble><span class="t">case studies</span></a>
+    <a href="#stack" data-hover-scramble><span class="t">stack</span></a>
+  </nav>
+  <span class="xy" id="xy" aria-hidden="true">x 0000  y 00000</span>
+  <a class="mail js-hello" href="mailto:hello@bryanthiga.com">email me</a>
 </header>
 
 <section class="hero" id="top">
-  <div class="sky" aria-hidden="true"><canvas id="sky"></canvas><canvas id="skyglow"></canvas><div class="fade"></div></div>
-  <div class="wrap hero-in">
-    <h1>Paid media, creative, and the <em class="s">systems</em> behind them.</h1>
-    <p>I run ad accounts, and I build the software that runs them with me. Agents draft the work; a person reviews anything that spends money.</p>
+  <div class="sky" aria-hidden="true"><canvas id="sky"></canvas><canvas id="skyglow"></canvas></div>
+  <div class="veil"></div>
+  <div class="hero-in px">
+    <p class="tag">paid media · creative · agent systems</p>
+    <h1>Paid media, creative, and the <em>systems</em> behind them.</h1>
+    <p class="sub">I run ad accounts, and I build the software that runs them with me. Agents draft the work; a person reviews anything that spends money.</p>
   </div>
-  <div class="hud-row"><div class="wrap" id="hud" aria-hidden="true"></div></div>
+  <div class="hud-row px"><div id="hud" aria-hidden="true"></div><span class="hint">move through the sky · click it</span></div>
 </section>
 
-<main class="wrap">
-  <section class="sec" id="projects">
-    <div class="head rv"><span class="m">01 / projects</span><h2>Things I've built and run.</h2></div>
+<main>
+  <section class="sec px" id="projects">
+    <div class="rule"><b data-scramble>01</b><span data-scramble>work</span><i></i><span>2 live · 3 more below</span></div>
 
-    <article class="proj rv">
-      <div class="vis"><video src="assets/quorum.mp4" poster="assets/quorum.jpg" muted loop playsinline preload="none"></video></div>
+    <article class="work">
+      <div class="lens"><video src="assets/quorum.mp4" poster="assets/quorum.jpg" muted loop playsinline preload="metadata"></video><canvas aria-hidden="true"></canvas><span class="cap">quorum.mp4 as text · hover to look · click to open</span></div>
       <div class="txt">
-        <div class="kick"><span class="dot"></span><span class="m"><b>Quorum</b> · agency · live</span></div>
+        <p class="meta"><b>Quorum</b><span>agency</span><span class="live">live</span></p>
         <h3>An ads team made of agents, with a person signing off.</h3>
         <p>Meta ads for local service businesses. Eight agents handle research, hooks, creative, audiences, campaign builds, budgets, testing and reports.</p>
-        <ul><li>Every ad, audience and budget change is reviewed before it spends</li><li>Grew out of my own engine: 103 scripts, 146 tested hooks</li><li>A website is the whole brief</li></ul>
-        <div class="links"><a class="btn fill" href="work/quorum.html">Read the case study →</a><a class="btn line" href="quorum.html">Visit Quorum</a></div>
+        <ul class="dash"><li>Every ad, audience and budget change is reviewed before it spends</li><li>Grew out of my own engine: 103 scripts, 146 tested hooks</li><li>A website is the whole brief</li></ul>
+        <p class="links"><a class="k solid" href="work/quorum.html">read the case study →</a><a class="k" href="quorum.html">visit quorum</a></p>
       </div>
     </article>
 
-    <article class="proj rv">
-      <div class="vis"><img src="assets/sharkbait.jpg" alt="Sharkbait map of shark sightings along the US west coast" loading="lazy"></div>
+    <article class="work flip">
+      <div class="lens"><img src="assets/sharkbait.jpg" alt="Sharkbait map of shark sightings along the US west coast"><canvas aria-hidden="true"></canvas><span class="cap">sharkbait.jpg as text · hover to look · click to open</span></div>
       <div class="txt">
-        <div class="kick"><span class="dot"></span><span class="m"><b>Sharkbait</b> · web app · live</span></div>
+        <p class="meta"><b>Sharkbait</b><span>web app</span><span class="live">live</span></p>
         <h3>Check the water before you go out.</h3>
         <p>Pulls shark reports from news and wildlife sources, classifies each as an attack, a warning or a sighting, identifies the species and pins it on a map in real time.</p>
-        <ul><li>Filters for today, 7 days, 30 days and all time</li><li>Alerts for sightings near you</li></ul>
-        <div class="links"><a class="btn line" href="https://sharkbait.io" target="_blank" rel="noopener">sharkbait.io ↗</a></div>
+        <ul class="dash"><li>Filters for today, 7 days, 30 days and all time</li><li>Alerts for sightings near you</li></ul>
+        <p class="links"><a class="k" href="https://sharkbait.io" target="_blank" rel="noopener">sharkbait.io ↗</a></p>
       </div>
     </article>
 
-    <div class="also rv">
-      <a href="work/growth-ops.html"><span class="m">internal tool · case study</span><h4>Growth ops agent →</h4><p>Performance reviews, creative briefs, test plans and weekly roll-ups on a schedule.</p></a>
-      <div><span class="m">in development</span><h4>Creative intelligence</h4><p>Sorts ad creative by angle and hook, shows what's working and recommends the next test.</p></div>
-      <div><span class="m">e-commerce tooling</span><h4>Etsy listings</h4><p>Validates listing data and creates or publishes listings from a single file.</p></div>
+    <div class="ls">
+      <p class="cmd">ls more/</p>
+      <a class="row" href="work/growth-ops.html"><b>growth-ops-agent/</b><span>internal tool · case study</span><span>Performance reviews, creative briefs, test plans and weekly roll-ups on a schedule.</span><span>→</span></a>
+      <div class="row"><b>creative-intelligence/</b><span>in development</span><span>Sorts ad creative by angle and hook, shows what's working and recommends the next test.</span><span></span></div>
+      <div class="row"><b>etsy-listings/</b><span>e-commerce tooling</span><span>Validates listing data and creates or publishes listings from a single file.</span><span></span></div>
     </div>
   </section>
 
-  <section class="sec" id="about">
-    <div class="head rv"><span class="m">02 / about</span><h2>From buying ads to building what runs them.</h2></div>
-    <div class="about rv">
-      <figure class="jel"><div class="jelly" id="jelly"><canvas id="ascii"></canvas><canvas id="glow"></canvas></div>
-        <figcaption class="m"><b>medusa.js</b> · <span id="j-pts">0</span> points, drawn as text, live</figcaption></figure>
-      <div class="bio">
-        <p class="lead">I started in paid media in 2018 and spent the years after on direct-response acquisition: fintech, financial publishing, insurance, home services and e-commerce.</p>
-        <p>Over time the work became less about the ad and more about the system under it: tracking, source tagging, retargeting, and then scripts that watched campaigns so I didn't have to. Today I'm a growth marketing engineer, working on subscription acquisition across Meta and TikTok and building AI-native creative and analysis tools.</p>
-        <p>The jellyfish is a side project. Each of its points adds light to a character cell; the light picks the character and the mix of colours picks the ink. No libraries and no images. The sky at the top of the page is built the same way.</p>
-        <dl class="facts">
-          <div><dt class="m">started</dt><dd>2018</dd></div>
-          <div><dt class="m">now</dt><dd>Growth marketing engineer</dd></div>
-          <div><dt class="m">channels</dt><dd>Meta, Google, TikTok</dd></div>
-        </dl>
-      </div>
+  <section class="about" id="about">
+    <div class="stage" id="jelly" aria-hidden="true"><canvas id="ascii"></canvas><canvas id="glow"></canvas></div>
+    <div class="bio px">
+      <div class="rule"><b data-scramble>02</b><span data-scramble>about</span><i></i></div>
+      <h2>From buying ads to building what runs them.</h2>
+      <p class="lead">I started in paid media in 2018 and spent the years after on direct-response acquisition: fintech, financial publishing, insurance, home services and e-commerce.</p>
+      <p>Over time the work became less about the ad and more about the system under it: tracking, source tagging, retargeting, and then scripts that watched campaigns so I didn't have to. Today I'm a growth marketing engineer, working on subscription acquisition across Meta and TikTok and building AI-native creative and analysis tools.</p>
+      <p>The jellyfish is a side project. Each of its points adds light to a character cell; the light picks the character and the mix of colours picks the ink. The sky at the top of the page is built the same way. Move your cursor over the water and it follows.</p>
+      <dl class="facts">
+        <div><dt>started</dt><i></i><dd>2018</dd></div>
+        <div><dt>now</dt><i></i><dd>Growth marketing engineer</dd></div>
+        <div><dt>channels</dt><i></i><dd>Meta, Google, TikTok</dd></div>
+      </dl>
+      <p class="jcap"><b>medusa.js</b> · <span id="j-pts">0</span> points, drawn as text, live</p>
     </div>
   </section>
 
-  <section class="sec" id="principles">
-    <div class="head rv"><span class="m">03 / principles</span><h2>The rules every system here follows.</h2></div>
+  <section class="sec px" id="rules">
+    <div class="rule"><b data-scramble>03</b><span data-scramble>principles</span><i></i></div>
+    <h2>The rules every system here <em>follows.</em></h2>
     <ol class="rules">
-      <li class="rv"><span class="m">01</span><h3>Agents draft. People decide.</h3><p>Nothing that spends, sends or publishes goes out without a person. In <a href="work/quorum.html">Quorum</a> that's every ad, audience and budget change.</p></li>
-      <li class="rv"><span class="m">02</span><h3>One job per agent.</h3><p>A narrow job gives an output you can check. One large prompt doing everything is hard to review and hard to fix.</p></li>
-      <li class="rv"><span class="m">03</span><h3>Only what's true.</h3><p>Every claim in an ad comes from the client's website or the client. Reviews are quoted word for word.</p></li>
-      <li class="rv"><span class="m">04</span><h3>Leave receipts.</h3><p>Every request logs its time, model and output, so any answer can be traced. See the <a href="work/growth-ops.html">growth ops agent</a>.</p></li>
+      <li><span class="n">01</span><h3>Agents draft. People decide.</h3><p>Nothing that spends, sends or publishes goes out without a person. In <a href="work/quorum.html">Quorum</a> that's every ad, audience and budget change.</p></li>
+      <li><span class="n">02</span><h3>One job per agent.</h3><p>A narrow job gives an output you can check. One large prompt doing everything is hard to review and hard to fix.</p></li>
+      <li><span class="n">03</span><h3>Only what's true.</h3><p>Every claim in an ad comes from the client's website or the client. Reviews are quoted word for word.</p></li>
+      <li><span class="n">04</span><h3>Leave receipts.</h3><p>Every request logs its time, model and output, so any answer can be traced. See the <a href="work/growth-ops.html">growth ops agent</a>.</p></li>
     </ol>
   </section>
 
-  <section class="sec" id="cases">
-    <div class="head rv"><span class="m">04 / case studies</span><h2>How they're built.</h2></div>
-    <div class="cases">
-      <a class="case rv" href="work/quorum.html">
+  <section class="sec px" id="cases">
+    <div class="rule"><b data-scramble>04</b><span data-scramble>case studies</span><i></i><span>each run stops for a person · try it</span></div>
+    <div class="case">
+      <div>
         <span class="m">case study · agency</span>
         <h3>How Quorum works</h3>
         <p>Eight agents, one human sign-off, and the media-buying engine it grew out of.</p>
-        <div class="chips"><span>research</span><em>→</em><span>hooks</span><em>→</em><span>creative</span><em>→</em><span>audiences</span><em>→</em><span class="g">human review</span><em>→</em><span>budget + tests</span></div>
-        <span class="go">read →</span>
-      </a>
-      <a class="case rv" href="work/growth-ops.html">
+        <a class="k" href="work/quorum.html">read →</a>
+      </div>
+      <div class="pipe">
+        <ol>
+          <li class="st" data-log="research · reads the site and reviews, keeps only claims that can be proven">research</li><li class="ar">→</li>
+          <li class="st" data-log="hooks · writes opening lines, keeps the best three">hooks</li><li class="ar">→</li>
+          <li class="st" data-log="creative · cuts videos and stills from the client's own photos">creative</li><li class="ar">→</li>
+          <li class="st" data-log="audiences · maps the service area, leaves past customers out">audiences</li><li class="ar">→</li>
+          <li class="st gate">human review</li><li class="ar">→</li>
+          <li class="st" data-log="budget + tests · paces spend daily, runs hook against hook">budget + tests</li>
+        </ol>
+        <div class="ctl"><button class="approve" type="button" disabled>[ approve ]</button><span class="log">waiting to start</span></div>
+      </div>
+    </div>
+    <div class="case">
+      <div>
         <span class="m">case study · internal tool</span>
         <h3>Growth ops agent</h3>
         <p>The daily loop of paid growth on a schedule. It recommends; a person decides.</p>
-        <div class="chips"><span>plan today</span><em>→</em><span>ad review</span><em>→</em><span>creative brief</span><em>→</em><span>test plan</span><em>→</em><span class="g">weekly review</span><em>↺</em></div>
-        <span class="go">read →</span>
-      </a>
-    </div>
-  </section>
-
-  <section class="sec" id="stack">
-    <div class="head rv"><span class="m">05 / stack</span><h2>What I work with.</h2><p>The agent tools first, then the marketing ones.</p></div>
-    <div class="agentic rv">
-      <div><span class="m">models</span><p class="chips"><span>Claude · API</span><span>Claude · headless</span><span>OpenAI Codex</span><span>DeepSeek via OpenRouter</span><span>Fable 5.2 via Higgsfield</span></p></div>
-      <div><span class="m">agent runtimes</span><p class="chips"><span>Claude Code</span><span>Codex CLI</span><span>Hermes Agent</span><span>Python &amp; Node.js agents</span></p></div>
-      <div><span class="m">orchestration</span><p class="chips"><span>multi-agent pipelines</span><span>tiered model routing</span><span>fallback chains</span><span>scheduled agents</span><span>Telegram-triggered agents</span></p></div>
-      <div><span class="m">context &amp; tools</span><p class="chips"><span>agent skills (SKILL.md)</span><span>MCP servers</span><span>markdown memory</span><span>scheduled jobs (cron)</span></p></div>
-      <div><span class="m">guardrails</span><p class="chips"><span class="g">human approval gates</span><span>request receipts</span><span>secrets read in place</span></p></div>
-      <div><span class="m">generative media</span><p class="chips"><span>Remotion</span><span>ElevenLabs</span><span>Whisper</span><span>Higgsfield</span><span>Kling</span><span>Veo</span><span>ASCII renderers</span></p></div>
-    </div>
-    <div class="stack rv">
-      <div><span class="m">channels</span><ul><li>Meta (Facebook, Instagram)</li><li>Google Search &amp; Performance Max</li><li>TikTok, YouTube</li><li>Microsoft, LinkedIn</li></ul></div>
-      <div><span class="m">disciplines</span><ul><li>Media buying &amp; scaling</li><li>Creative strategy &amp; testing</li><li>Funnels &amp; landing pages</li><li>Attribution, email &amp; SMS</li></ul></div>
-      <div><span class="m">tools</span><ul><li>Meta CAPI, server-side GTM, GA4</li><li>Triple Whale, Northbeam, Motion</li><li>Voluum, Ringba, Looker Studio</li><li>Cursor, GitHub</li></ul></div>
-    </div>
-  </section>
-
-  <section class="end" id="contact">
-    <div class="row">
-      <div class="rv">
-        <h2>Say <em class="s">hello.</em></h2>
-        <div class="btns"><a class="btn fill js-hello" href="mailto:hello@bryanthiga.com">Email me</a><a class="btn line" href="assets/resume.pdf" download>Résumé (PDF)</a></div>
+        <a class="k" href="work/growth-ops.html">read →</a>
+      </div>
+      <div class="pipe">
+        <ol>
+          <li class="st" data-log="plan today · top three priorities and the tests due to read out">plan today</li><li class="ar">→</li>
+          <li class="st" data-log="ad review · every ad set labelled scale, hold, fix or kill">ad review</li><li class="ar">→</li>
+          <li class="st" data-log="creative brief · new concepts plus iterations of the winner">creative brief</li><li class="ar">→</li>
+          <li class="st" data-log="test plan · hypothesis, sample size and the decision rule">test plan</li><li class="ar">→</li>
+          <li class="st gate">a person decides</li><li class="ar">→</li>
+          <li class="st" data-log="weekly review · what was learned feeds next week's briefs">weekly review ↺</li>
+        </ol>
+        <div class="ctl"><button class="approve" type="button" disabled>[ approve ]</button><span class="log">waiting to start</span></div>
       </div>
     </div>
   </section>
+
+  <section class="sec px" id="stack">
+    <div class="rule"><b data-scramble>05</b><span data-scramble>stack</span><i></i><span>the agent tools first, then the marketing ones</span></div>
+    <ul class="tree top">
+      <li class="root">agents/</li>
+      <li><span class="br">├──</span><b>models/</b><span>Claude · API · Claude · headless · OpenAI Codex · DeepSeek via OpenRouter · Fable 5.2 via Higgsfield</span></li>
+      <li><span class="br">├──</span><b>runtimes/</b><span>Claude Code · Codex CLI · Hermes Agent · Python &amp; Node.js agents</span></li>
+      <li><span class="br">├──</span><b>orchestration/</b><span>multi-agent pipelines · tiered model routing · fallback chains · scheduled agents · Telegram-triggered agents</span></li>
+      <li><span class="br">├──</span><b>context + tools/</b><span>agent skills (SKILL.md) · MCP servers · markdown memory · scheduled jobs (cron)</span></li>
+      <li><span class="br">├──</span><b>guardrails/</b><span><span class="g">human approval gates</span> · request receipts · secrets read in place</span></li>
+      <li><span class="br">└──</span><b>generative media/</b><span>Remotion · ElevenLabs · Whisper · Higgsfield · Kling · Veo · ASCII renderers</span></li>
+    </ul>
+    <ul class="tree">
+      <li class="root">marketing/</li>
+      <li><span class="br">├──</span><b>channels/</b><span>Meta (Facebook, Instagram) · Google Search &amp; Performance Max · TikTok · YouTube · Microsoft · LinkedIn</span></li>
+      <li><span class="br">├──</span><b>disciplines/</b><span>Media buying &amp; scaling · Creative strategy &amp; testing · Funnels &amp; landing pages · Attribution, email &amp; SMS</span></li>
+      <li><span class="br">└──</span><b>tools/</b><span>Meta CAPI · server-side GTM · GA4 · Triple Whale · Northbeam · Motion · Voluum · Ringba · Looker Studio · Cursor · GitHub</span></li>
+    </ul>
+  </section>
+
+  <section class="end px" id="contact">
+    <div class="rule"><b data-scramble>06</b><span data-scramble>contact</span><i></i><span>hello@bryanthiga.com</span></div>
+    <div class="hello" data-word="Say hello."><canvas aria-hidden="true"></canvas><h2 class="sr">Say hello.</h2></div>
+    <p class="links"><a class="k solid js-hello" href="mailto:hello@bryanthiga.com">email me</a><a class="k" href="assets/resume.pdf" download>résumé.pdf</a></p>
+  </section>
 </main>
-<footer><div class="wrap m"><span>© <span id="yr"></span> BH.</span><span>sky and jellyfish drawn in text, no libraries</span></div></footer>
+<footer><span>© <span id="yr"></span> BH.</span><span>the sky, the jellyfish, the project previews and the word hello are all printed as text</span></footer>
 
 <script>
-const CONTACT_EMAIL = "hello@bryanthiga.com";
-(function page() {
-  const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  $("#yr").textContent = new Date().getFullYear();
-  $$(".js-hello").forEach(a => a.href = "mailto:" + CONTACT_EMAIL);
-
-  // bar turns solid past the hero; the link for the section in view lights up
-  const bar = $("#bar"), hero = $("#top");
-  const onScroll = () => bar.classList.toggle("solid", scrollY > hero.offsetHeight - 70);
-  addEventListener("scroll", onScroll, { passive: true }); onScroll();
-  const links = [...$$(".bar nav a[href^='#']")];
-  const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id)); }),
-    { rootMargin: "-45% 0px -50% 0px" });
-  ["top", "projects", "about", "principles", "cases", "stack", "contact"].forEach(id => spy.observe(document.getElementById(id)));
-
-  // reveal on scroll
-  const rv = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); rv.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
-  $$(".rv").forEach(el => rv.observe(el));
-
-  // video plays only while visible
-  const v = $(".proj video");
-  new IntersectionObserver(([e]) => { if (e.isIntersecting && !reduce) v.play().catch(() => {}); else v.pause(); }, { threshold: .3 }).observe(v);
-
+{
+  const CONTACT_EMAIL = "hello@bryanthiga.com";
+  document.getElementById("yr").textContent = new Date().getFullYear();
+  document.querySelectorAll(".js-hello").forEach(a => a.href = "mailto:" + CONTACT_EMAIL);
+}
+// nav link for the section in view
+(() => {
+  const links = [...document.querySelectorAll(".bar nav a")];
+  const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id)); }), { rootMargin: "-45% 0px -50% 0px" });
+  ["top", "projects", "about", "rules", "cases", "stack", "contact"].forEach(id => spy.observe(document.getElementById(id)));
 })();
 </script>
 <script src="assets/sky.js"></script>
 <script src="assets/medusa.js"></script>
+<script src="assets/textmode.js"></script>
 <script src="assets/vendor/lenis.min.js"></script>
 <script src="assets/vendor/gsap.min.js"></script>
 <script src="assets/vendor/ScrollTrigger.min.js"></script>
 <script src="assets/vendor/SplitText.min.js"></script>
-<script src="assets/motion.js"></script>
+<script>
+(() => {
+  const root = document.documentElement;
+  if (!root.classList.contains("gs")) return;
+  if (!(window.gsap && window.ScrollTrigger && window.SplitText && window.Lenis)) { root.classList.remove("gs"); return; }
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+  const lenis = new Lenis({ lerp: .1, anchors: { offset: -52 } });
+  lenis.on("scroll", ScrollTrigger.update);
+  gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
+  const lines = (el, vars, trigger) => SplitText.create(el, { type: "lines", mask: "lines", linesClass: "ln", autoSplit: true,
+    onSplit: s => gsap.from(s.lines, { yPercent: 105, duration: 1.1, ease: "expo.out", stagger: .08, ...vars, scrollTrigger: trigger && { trigger, start: "top 86%", once: true } }) });
+
+  gsap.set(".hero-in", { autoAlpha: 1 });
+  lines("h1", { delay: .2, duration: 1.4 });
+  gsap.from(".tag, .sub", { y: 14, autoAlpha: 0, duration: 1, ease: "power3.out", stagger: .25, delay: .5 });
+  gsap.from(".hud-row", { autoAlpha: 0, duration: 1, delay: 1 });
+  gsap.timeline({ scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } })
+    .to(".hero-in", { yPercent: -30, autoAlpha: 0, ease: "none" }, 0).to(".hud-row", { autoAlpha: 0, ease: "none", duration: .3 }, 0).to(".hero .sky", { yPercent: 20, ease: "none" }, 0);
+  gsap.to("#prog", { scaleX: 1, ease: "none", scrollTrigger: { start: 0, end: "max", scrub: .3 } });
+
+  document.querySelectorAll("main h2:not(.sr)").forEach(h => lines(h, {}, h));
+  document.querySelectorAll(".work").forEach(w => {
+    gsap.fromTo(w.querySelector(".lens"), { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.2, ease: "expo.inOut", scrollTrigger: { trigger: w, start: "top 80%", once: true } });
+    gsap.from(w.querySelectorAll(".txt > *, .dash li"), { y: 16, autoAlpha: 0, duration: .8, ease: "power3.out", stagger: .06, scrollTrigger: { trigger: w, start: "top 72%", once: true } });
+  });
+  ScrollTrigger.batch(".ls .row, .rules li, .tree li, .case", { start: "top 90%", once: true,
+    onEnter: b => gsap.from(b, { y: 18, autoAlpha: 0, duration: .7, ease: "power3.out", stagger: .06 }) });
+  gsap.from(".bio > *:not(h2)", { y: 18, autoAlpha: 0, duration: .9, ease: "power3.out", stagger: .08, scrollTrigger: { trigger: ".bio", start: "top 75%", once: true } });
+  addEventListener("load", () => ScrollTrigger.refresh());
+})();
+</script>
 </body>
 </html>
